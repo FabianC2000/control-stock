@@ -1,0 +1,80 @@
+/* TP11: campana, estado de la conexión y lista de notificaciones (sobre el estilo del sistema unificado) */
+
+/* ---------- Campana de la barra superior ---------- */
+.campana { position: relative; margin-left: auto; }
+.campana svg { width: 18px; height: 18px; transform-origin: 50% 0; }
+.campana-cont {
+  position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 999px;
+  background: #F43F5E; color: #fff; font-size: .6875rem; font-weight: 700; line-height: 1;
+  box-shadow: 0 0 0 2px var(--sup-1, #151A30);
+}
+.campana-cont[hidden] { display: none; }
+.campana-cont.pop { animation: campana-pop .35s cubic-bezier(.2, .9, .3, 1.4); }
+.campana.con-avisos svg { animation: campana-sonar 1s ease 1; }
+@keyframes campana-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+@keyframes campana-sonar {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }  80% { transform: rotate(-5deg); }
+}
+
+/* ---------- Estado de la conexión ---------- */
+.ws-estado {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: var(--sup-3, #262B4A); color: var(--texto-2, #A9AFCF); font-size: .8125rem; font-weight: 500;
+}
+.ws-estado i { width: 8px; height: 8px; border-radius: 50%; background: #8A90B4; }
+.ws-estado[data-estado="conectando"] i { background: #FBBF24; }
+.ws-estado[data-estado="desconectado"] i, .ws-estado[data-estado="vencido"] i { background: #F87171; }
+.ws-estado[data-estado="conectado"] i { background: #34D399; animation: ws-latido 2s infinite; }
+@keyframes ws-latido {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ---------- Lista de notificaciones ---------- */
+.notif-lista { list-style: none; margin: 0; padding: 0; }
+.notif {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: start;
+  padding: 14px 12px; border-top: 1px solid var(--borde, rgba(255, 255, 255, .06));
+  transition: background .2s;
+}
+.notif:first-child { border-top: 0; }
+.notif[hidden] { display: none; }
+.notif[data-leida="0"] { background: rgba(124, 92, 255, .07); box-shadow: inset 3px 0 0 #7C5CFF; }
+.notif[data-leida="1"] [data-leer] { visibility: hidden; }
+.notif.nueva { animation: notif-entra .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes notif-entra { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+.notif-icono { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: rgba(124, 92, 255, .16); color: #B7A6FF; }
+.notif-icono [data-i] { display: none; }
+.notif-icono [data-i] svg { width: 18px; height: 18px; display: block; }
+.notif[data-tipo="mensaje"] [data-i="mensaje"], .notif[data-tipo="venta"] [data-i="venta"],
+.notif[data-tipo="stock"] [data-i="stock"], .notif[data-tipo="sistema"] [data-i="sistema"] { display: block; }
+.notif[data-tipo="venta"] .notif-icono { background: rgba(52, 211, 153, .14); color: #6EE7B7; }
+.notif[data-tipo="stock"] .notif-icono { background: rgba(251, 191, 36, .14); color: #FCD34D; }
+.notif[data-tipo="sistema"] .notif-icono { background: rgba(56, 189, 248, .14); color: #7DD3FC; }
+
+.notif-cuerpo { min-width: 0; }
+.notif-titulo { display: block; font-size: .9375rem; font-weight: 600; }
+.notif-texto { margin: 2px 0 6px; color: var(--texto-2, #A9AFCF); font-size: .875rem; overflow-wrap: anywhere; }
+.notif-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .75rem; color: var(--texto-3, #8A90B4); }
+.notif-acciones { display: flex; align-items: center; gap: 6px; }
+.notif-acciones svg { width: 16px; height: 16px; }
+
+/* ---------- Mensaje directo y personas en línea ---------- */
+.notif-contador { margin-top: 4px; text-align: right; font-size: .75rem; color: var(--texto-3, #8A90B4); }
+.notif-enlinea { display: flex; flex-wrap: wrap; gap: 8px; }
+.notif-chip { display: inline-flex; align-items: center; gap: 8px; }
+.notif-chip i { width: 7px; height: 7px; border-radius: 50%; background: #34D399; }
+#formMensaje .btn svg { width: 14px; height: 14px; }
+
+@media (max-width: 575.98px) {
+  .notif { grid-template-columns: 40px minmax(0, 1fr); }
+  .notif-acciones { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notif.nueva, .campana.con-avisos svg, .campana-cont.pop, .ws-estado[data-estado="conectado"] i { animation: none; }
+}

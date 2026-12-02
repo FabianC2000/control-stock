@@ -1,0 +1,11 @@
+# Lo que no se copia a la imagen de Docker (Render)
+.git
+.gitignore
+.env
+vendor
+capturas
+*.pdf
+*.bat
+ws
+sql
+README.md

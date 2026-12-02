@@ -1,0 +1,22 @@
+/* Ajustes propios del TP9 sobre el estilo del sistema unificado (estilos.css) */
+
+/* Roles que el sistema unificado no tenía */
+.rol-encargado { background: rgba(251, 191, 36, .12); color: #FCD34D; }
+.rol-empleado  { background: rgba(56, 189, 248, .12); color: #7DD3FC; }
+.rol-invitado  { background: var(--sup-3, #262B4A); color: var(--texto-2, #A9AFCF); }
+
+/* Iconos sueltos que no tienen tamaño definido */
+.buscador-global svg { width: 14px; height: 14px; }
+.alerta-info svg { width: 16px; height: 16px; }
+
+/* Selector de rol dentro de la tabla de usuarios */
+.select-rol { display: flex; align-items: center; gap: 8px; }
+.select-rol .form-select { min-height: 34px; padding-block: 4px; font-size: .8125rem; max-width: 150px; }
+.vos { font-style: normal; font-weight: 400; color: var(--texto-3, #8A90B4); font-size: .75rem; }
+
+/* Tarjeta "Tu cuenta" */
+.datos { margin: 0; }
+.datos > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--borde, rgba(255,255,255,.06)); font-size: .875rem; }
+.datos > div:first-child { border-top: 0; padding-top: 0; }
+.datos dt { font-weight: 400; color: var(--texto-3, #8A90B4); }
+.datos dd { margin: 0; text-align: right; font-weight: 500; }

@@ -1,0 +1,8 @@
+{
+  "name": "fabian/control-stock-tp11",
+  "description": "TP N°11 - Notificaciones en tiempo real con WebSockets (Ratchet)",
+  "require": {
+    "php": ">=8.0",
+    "cboden/ratchet": "^0.4.4"
+  }
+}

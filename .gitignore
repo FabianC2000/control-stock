@@ -1,0 +1,12 @@
+# Credenciales y configuración local: NUNCA se suben a GitHub
+.env
+
+# Dependencias que se instalan con Composer
+/vendor/
+
+# Archivos del sistema y del editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,29 @@
+# Blueprint de Render: describe el servicio web para crearlo con un solo clic (opcional).
+# Las claves marcadas con "sync: false" se cargan a mano en el panel de Render (nunca van a GitHub).
+services:
+  - type: web
+    name: control-stock
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: WS_ACTIVO
+        value: "false"
+      - key: DB_SSL
+        value: "true"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false

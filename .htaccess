@@ -1,0 +1,17 @@
+# Protección del proyecto (Apache: XAMPP en tu PC y Docker en Render)
+Options -Indexes
+
+# Carpetas internas: nunca se sirven al navegador
+RedirectMatch 404 /(includes|sql|ws|vendor|\.git)(/|$)
+
+# Archivos sensibles o de configuración
+<FilesMatch "(^\.env|^\.git|composer\.(json|lock)$|\.(sql|md|yaml|bat|phar|log)$|^Dockerfile$)">
+  Require all denied
+</FilesMatch>
+
+# Cabeceras de seguridad básicas
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
