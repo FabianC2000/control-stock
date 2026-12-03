@@ -5,8 +5,8 @@ Autor: Fabian Francisco Coria · Docente: Castro Abraham
 
 Sistema web para gestionar productos, stock y ventas, con usuarios por rol, panel con gráficos y notificaciones en tiempo real.
 
-- **Sitio publicado:** `[COMPLETAR: https://tu-servicio.onrender.com]`
-- **Repositorio:** `[COMPLETAR: https://github.com/tu-usuario/control-stock]`
+- **Sitio publicado:** https://control-stock-n9z8.onrender.com
+- **Repositorio:** https://github.com/FabianC2000/control-stock
 
 > El plan gratuito de Render pone el servicio en reposo cuando no recibe visitas: la primera carga puede tardar unos segundos.
 
